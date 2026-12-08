@@ -4,10 +4,10 @@
     document.addEventListener("DOMContentLoaded", init);
 
     function init() {
-        bindWorkDisclosures();
-        bindProjectDisclosures();
-        bindAchievementDisclosures();
+        bindDisclosures();
         bindMoreProjects();
+        window.addEventListener("hashchange", revealLinkedEntry);
+        revealLinkedEntry();
         bindAmbient();
         bindScrollNav();
         initBeatGlyphs();
@@ -195,42 +195,46 @@
     }
 
     /* ================================================================
-       Work / experience disclosures
+       Shareable experience, project and achievement entries
        ================================================================ */
-    function bindWorkDisclosures() {
-        document.querySelectorAll(".work__item").forEach(item => {
-            const btn = item.querySelector(".disclose");
-            const details = item.querySelector(".work__details");
-            const hasDetails = !!details && (
-                details.children.length > 0 || details.textContent.trim().length > 0
-            );
+    const entrySelector = ".work__item, .project, .achievement";
 
-            if (!hasDetails) {
-                if (btn) btn.remove();
+    function setEntryOpen(entry, open) {
+        const head = entry.querySelector(".disclose, .project__head, .achievement__head");
+        entry.classList.toggle("is-open", open);
+        head.setAttribute("aria-expanded", String(open));
+        if (head.matches(".disclose")) head.firstChild.textContent = open ? "Less " : "More ";
+        if (open && entry.matches(".project")) loadMediaIn(entry);
+    }
+
+    // Update the address without jumping when someone is browsing the list.
+    function updateEntryLink(entry, open) {
+        if (open) {
+            if (location.hash !== "#" + entry.id) history.pushState(null, "", "#" + entry.id);
+        } else if (entry.contains(document.getElementById(location.hash.slice(1)))) {
+            const parent = entry.parentElement.closest("details, section");
+            history.replaceState(null, "", "#" + parent.id);
+        }
+    }
+
+    function bindDisclosures() {
+        document.querySelectorAll(entrySelector).forEach(entry => {
+            const head = entry.querySelector(".disclose, .project__head, .achievement__head");
+            const body = entry.querySelector(".work__details, .project__body, .achievement__body");
+            if (!head || !body || !body.textContent.trim()) {
+                if (head?.matches(".disclose")) head.remove();
                 return;
             }
 
-            if (!btn) return;
-            btn.addEventListener("click", () => {
-                const open = item.classList.toggle("is-open");
-                btn.setAttribute("aria-expanded", String(open));
-                btn.firstChild.textContent = open ? "Less " : "More ";
-            });
-        });
-    }
-
-    /* ================================================================
-       Project rows
-       ================================================================ */
-    function bindProjectDisclosures() {
-        document.querySelectorAll(".project__head").forEach(head => {
-            const project = head.closest(".project");
             const toggle = () => {
-                const open = project.classList.toggle("is-open");
-                head.setAttribute("aria-expanded", String(open));
-                if (open) loadMediaIn(project);
+                const open = !entry.classList.contains("is-open");
+                setEntryOpen(entry, open);
+                updateEntryLink(entry, open);
             };
             head.addEventListener("click", toggle);
+            if (head.matches("button")) return;
+            head.setAttribute("role", "button");
+            head.tabIndex = 0;
             head.addEventListener("keydown", e => {
                 if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
@@ -238,44 +242,42 @@
                 }
             });
         });
+
+        document.querySelectorAll(".achievements__group").forEach(group => {
+            group.querySelector("summary").addEventListener("click", () => {
+                updateEntryLink(group, !group.open);
+            });
+        });
+    }
+
+    function setMoreProjectsOpen(open) {
+        const btn = document.getElementById("view-more-btn");
+        document.getElementById("more-projects").classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = open ? "Show fewer projects" : "View More Projects";
     }
 
     function bindMoreProjects() {
         const btn = document.getElementById("view-more-btn");
         const more = document.getElementById("more-projects");
-        if (!btn || !more) return;
         btn.addEventListener("click", () => {
-            const open = more.classList.toggle("is-open");
-            btn.textContent = open ? "Show fewer projects" : "View More Projects";
+            const open = !more.classList.contains("is-open");
+            setMoreProjectsOpen(open);
             if (open) more.scrollIntoView({ behavior: "smooth", block: "start" });
+            else updateEntryLink(more, false);
         });
     }
 
-    function bindAchievementDisclosures() {
-        document.querySelectorAll(".achievement").forEach(item => {
-            const head = item.querySelector(".achievement__head");
-            const body = item.querySelector(".achievement__body");
-            if (!head || !body) return;
+    function revealLinkedEntry() {
+        if (!location.hash) return;
+        const target = document.getElementById(location.hash.slice(1));
+        if (!target || !target.matches(entrySelector + ", .achievements__group")) return;
 
-            const setOpen = (open) => {
-                item.classList.toggle("is-open", open);
-                head.setAttribute("aria-expanded", String(open));
-            };
-
-            setOpen(false);
-            head.setAttribute("role", "button");
-            head.setAttribute("tabindex", "0");
-
-            const toggle = () => setOpen(!item.classList.contains("is-open"));
-
-            head.addEventListener("click", toggle);
-            head.addEventListener("keydown", (e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    toggle();
-                }
-            });
-        });
+        if (target.closest("#more-projects")) setMoreProjectsOpen(true);
+        const group = target.closest(".achievements__group");
+        if (group) group.open = true;
+        if (target.matches(entrySelector)) setEntryOpen(target, true);
+        target.scrollIntoView({ behavior: "instant", block: "start" });
     }
 
     function loadMediaIn(scope) {

@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="styles.css?v=20260828-3">
+    <link rel="stylesheet" href="styles.css?v=20261208-3">
 </head>
 <body>
 
@@ -108,10 +108,10 @@
                 </div>
             </div>
 
-            <h3 style="margin-top:3rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-fade); font-weight: 400;">Professional experience</h3>
+            <h3 id="experience" style="margin-top:3rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-fade); font-weight: 400;">Professional experience</h3>
 
             <ul class="work__list" style="margin-top: 1rem;">
-                <li class="work__item">
+                <li class="work__item" id="forma">
                     <div class="work__row">
                         <p class="work__role"><span class="title">Resident</span> <span class="at">at</span> <span class="co">Forma</span></p>
                         <span class="work__date">Jul 2026 — Aug 2026</span>
@@ -122,7 +122,7 @@
                     </div>
                 </li>
 
-                <li class="work__item">
+                <li class="work__item" id="lossfunk">
                     <div class="work__row">
                         <p class="work__role"><span class="title">AI Resident</span> <span class="at">at</span> <span class="co">Lossfunk</span></p>
                         <span class="work__date">Apr 2026 — Jun 2026</span>
@@ -133,7 +133,7 @@
                     </div>
                 </li>
 
-                <li class="work__item">
+                <li class="work__item" id="rowboat">
                     <div class="work__row">
                         <p class="work__role work__role--company"><span class="co">Rowboat (YC S24)</span></p>
                         <span class="work__date">Jun 2025 — Present</span>
@@ -154,7 +154,7 @@
                     </div>
                 </li>
 
-                <li class="work__item">
+                <li class="work__item" id="daimyo-and-reviewsnipe">
                     <div class="work__row">
                         <p class="work__role"><span class="title">Founder</span> <span class="at">at</span> <span class="co">Daimyo &amp; ReviewSnipe</span></p>
                         <span class="work__date">Jan 2024 — Aug 2025</span>
@@ -174,7 +174,7 @@
                     </div>
                 </li>
 
-                <li class="work__item">
+                <li class="work__item" id="founders-inc">
                     <div class="work__row">
                         <p class="work__role"><span class="title">Entrepreneur</span> <span class="at">at</span> <span class="co">Founders, Inc.</span></p>
                         <span class="work__date">Dec 2024 — Jan 2025</span>
@@ -200,7 +200,7 @@
             <p class="section-hint">Click any project row to view details.</p>
 
             <ul class="projects__list" id="projects-list">
-                <li class="project">
+                <li class="project" id="babylon">
                     <div class="project__head" role="button" tabindex="0" aria-expanded="false">
                         <span class="project__num">01</span>
                         <span class="project__title">Babylon<small>A complete studio for designing, sequencing, and controlling laser shows.</small></span>
@@ -236,9 +236,107 @@
                     </div>
                 </li>
 
-                <li class="project">
-                    <div class="project__head" role="button" tabindex="0" aria-expanded="false">
+                <li class="project" id="record-space">
+                    <div class="project__head" role="button" tabindex="0" aria-expanded="false" aria-controls="record-space-details">
                         <span class="project__num">02</span>
+                        <span class="project__title">Record Space<small>We helped Bangalore founders film 12 launch videos that drew 1.4M views on X.</small></span>
+                        <span class="project__year">2025</span>
+                    </div>
+                    <div class="project__body" id="record-space-details">
+                        <div class="project__inner">
+                            <p>Record Space started with <a class="link" href="https://x.com/tusharmagar_/status/1923329384410144849" target="_blank" rel="noopener">an open invitation on X</a>. We’d provide the set and recording gear, and founders could come film their demos. I ran six sessions on a total budget of about $200–250. Soon companies were asking what I’d charge to shoot their launches.</p>
+                            <h3>Launch videos on X</h3>
+                            <p class="launches__note">Post views and engagement as of December 2026.</p>
+                            <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+                                <symbol id="replies" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-9 9H3l2.6-2.7A9 9 0 1 1 21 11.5Z"/></symbol>
+                                <symbol id="reposts" viewBox="0 0 24 24"><path d="m1 8 4-4 4 4M5 4v13a2 2 0 0 0 2 2h5m11-3-4 4-4-4m4 4V7a2 2 0 0 0-2-2h-5"/></symbol>
+                                <symbol id="likes" viewBox="0 0 24 24"><path d="M12 21 3.5 12.5a5.5 5.5 0 0 1 7.8-7.8l.7.7.7-.7a5.5 5.5 0 0 1 7.8 7.8Z"/></symbol>
+                                <symbol id="bookmarks" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5Z"/></symbol>
+                            </svg>
+                            <div class="launches">
+                                <a class="launch" href="https://x.com/devvmandal/status/1935005539404272037" target="_blank" rel="noopener">
+                                    <img data-src="images/record-space/shiro.webp" width="640" height="360" alt="">
+                                    <strong>Shiro</strong>
+                                    <span class="launch__views">497,823 views</span>
+                                    <span class="launch__stats">
+                                        <span><svg role="img" aria-label="replies" viewBox="0 0 24 24"><use href="#replies"/></svg>114</span>
+                                        <span><svg role="img" aria-label="reposts" viewBox="0 0 24 24"><use href="#reposts"/></svg>117</span>
+                                        <span><svg role="img" aria-label="likes" viewBox="0 0 24 24"><use href="#likes"/></svg>1,135</span>
+                                        <span><svg role="img" aria-label="bookmarks" viewBox="0 0 24 24"><use href="#bookmarks"/></svg>464</span>
+                                    </span>
+                                </a>
+                                <a class="launch" href="https://x.com/cerulianj/status/1951289409275568260" target="_blank" rel="noopener">
+                                    <img data-src="images/record-space/learnify.webp" width="640" height="360" alt="">
+                                    <strong>Learnify</strong>
+                                    <span class="launch__views">259,769 views</span>
+                                    <span class="launch__stats">
+                                        <span><svg role="img" aria-label="replies" viewBox="0 0 24 24"><use href="#replies"/></svg>244</span>
+                                        <span><svg role="img" aria-label="reposts" viewBox="0 0 24 24"><use href="#reposts"/></svg>713</span>
+                                        <span><svg role="img" aria-label="likes" viewBox="0 0 24 24"><use href="#likes"/></svg>5,051</span>
+                                        <span><svg role="img" aria-label="bookmarks" viewBox="0 0 24 24"><use href="#bookmarks"/></svg>5,136</span>
+                                    </span>
+                                </a>
+                                <a class="launch" href="https://x.com/devvmandal/status/1952737863189078492" target="_blank" rel="noopener">
+                                    <img data-src="images/record-space/markov.webp" width="640" height="360" alt="">
+                                    <strong>Markov</strong>
+                                    <span class="launch__views">215,937 views</span>
+                                    <span class="launch__stats">
+                                        <span><svg role="img" aria-label="replies" viewBox="0 0 24 24"><use href="#replies"/></svg>108</span>
+                                        <span><svg role="img" aria-label="reposts" viewBox="0 0 24 24"><use href="#reposts"/></svg>90</span>
+                                        <span><svg role="img" aria-label="likes" viewBox="0 0 24 24"><use href="#likes"/></svg>1,843</span>
+                                        <span><svg role="img" aria-label="bookmarks" viewBox="0 0 24 24"><use href="#bookmarks"/></svg>557</span>
+                                    </span>
+                                </a>
+                                <a class="launch" href="https://x.com/adithya_s_k/status/1937530085109825630" target="_blank" rel="noopener">
+                                    <img data-src="images/record-space/vibemotion.webp" width="640" height="360" alt="">
+                                    <strong>Vibemotion</strong>
+                                    <span class="launch__views">207,580 views</span>
+                                    <span class="launch__stats">
+                                        <span><svg role="img" aria-label="replies" viewBox="0 0 24 24"><use href="#replies"/></svg>173</span>
+                                        <span><svg role="img" aria-label="reposts" viewBox="0 0 24 24"><use href="#reposts"/></svg>172</span>
+                                        <span><svg role="img" aria-label="likes" viewBox="0 0 24 24"><use href="#likes"/></svg>1,959</span>
+                                        <span><svg role="img" aria-label="bookmarks" viewBox="0 0 24 24"><use href="#bookmarks"/></svg>1,380</span>
+                                    </span>
+                                </a>
+                                <a class="launch" href="https://x.com/roroathreya/status/1932707499049963867" target="_blank" rel="noopener">
+                                    <img data-src="images/record-space/flowstate.webp" width="640" height="360" alt="">
+                                    <strong>Flowstate</strong>
+                                    <span class="launch__views">93,572 views</span>
+                                    <span class="launch__stats">
+                                        <span><svg role="img" aria-label="replies" viewBox="0 0 24 24"><use href="#replies"/></svg>74</span>
+                                        <span><svg role="img" aria-label="reposts" viewBox="0 0 24 24"><use href="#reposts"/></svg>135</span>
+                                        <span><svg role="img" aria-label="likes" viewBox="0 0 24 24"><use href="#likes"/></svg>897</span>
+                                        <span><svg role="img" aria-label="bookmarks" viewBox="0 0 24 24"><use href="#bookmarks"/></svg>571</span>
+                                    </span>
+                                </a>
+                                <a class="launch" href="https://x.com/drxddy/status/1964211446038053139" target="_blank" rel="noopener">
+                                    <img data-src="images/record-space/hardest-focus-app.webp" width="640" height="360" alt="">
+                                    <strong>Hardest Focus App</strong>
+                                    <span class="launch__views">54,646 views</span>
+                                    <span class="launch__stats">
+                                        <span><svg role="img" aria-label="replies" viewBox="0 0 24 24"><use href="#replies"/></svg>31</span>
+                                        <span><svg role="img" aria-label="reposts" viewBox="0 0 24 24"><use href="#reposts"/></svg>26</span>
+                                        <span><svg role="img" aria-label="likes" viewBox="0 0 24 24"><use href="#likes"/></svg>241</span>
+                                        <span><svg role="img" aria-label="bookmarks" viewBox="0 0 24 24"><use href="#bookmarks"/></svg>108</span>
+                                    </span>
+                                </a>
+                            </div>
+                            <h3>More launches on X</h3>
+                            <div class="project__links">
+                                <a href="https://x.com/anindyadeeps/status/1963580307418034359" target="_blank" rel="noopener">LiteFold</a>
+                                <a href="https://x.com/niveditjain/status/1967970480750498064" target="_blank" rel="noopener">Exosphere</a>
+                                <a href="https://x.com/indilingo/status/2012532470739243150" target="_blank" rel="noopener">Indilingo</a>
+                                <a href="https://x.com/sivaramaaa/status/1942610289616445566" target="_blank" rel="noopener">GPTrush</a>
+                                <a href="https://x.com/neelmanibagaria/status/1956407732291895765" target="_blank" rel="noopener">Kroft</a>
+                                <a href="https://x.com/chiragfindh/status/2017993371550408937" target="_blank" rel="noopener">Findhackers</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="project" id="daimyo">
+                    <div class="project__head" role="button" tabindex="0" aria-expanded="false">
+                        <span class="project__num">03</span>
                         <span class="project__title">Daimyo<small>AI-powered business-intelligence copilot that automates reporting, alerts, and data queries for restaurants.</small></span>
                         <span class="project__year">2024</span>
                     </div>
@@ -251,6 +349,7 @@
                                 <li>Implemented RAG-powered ad-hoc queries using WatsonX Granite &amp; LangChain</li>
                                 <li>Saved beta-test restaurants 7–9 hours/week of manual work</li>
                             </ul>
+                            <p class="project__note"><strong>We won first place at the IBM TechXchange 2024 Hackathon.</strong> <a class="link" href="https://www.youtube.com/watch?v=HpLK49t8RC0" target="_blank" rel="noopener">Watch our interview with IBM Developer</a> or <a class="link" href="https://community.ibm.com/community/user/discussion/the-winner-of-the-ibm-techxchange-hackathon-isteam-diamyo" target="_blank" rel="noopener">read IBM’s announcement</a>.</p>
                             <div class="tags">
                                 <span>Python</span><span>Azure</span><span>LangChain</span><span>Twilio</span>
                             </div>
@@ -263,9 +362,9 @@
                     </div>
                 </li>
 
-                <li class="project">
+                <li class="project" id="reviewsnipe">
                     <div class="project__head" role="button" tabindex="0" aria-expanded="false">
-                        <span class="project__num">03</span>
+                        <span class="project__num">04</span>
                         <span class="project__title">ReviewSnipe<small>Automated Google review monitoring and AI-generated WhatsApp replies to boost customer engagement.</small></span>
                         <span class="project__year">2024</span>
                     </div>
@@ -288,9 +387,9 @@
                     </div>
                 </li>
 
-                <li class="project">
+                <li class="project" id="smart-charging-module">
                     <div class="project__head" role="button" tabindex="0" aria-expanded="false">
-                        <span class="project__num">04</span>
+                        <span class="project__num">05</span>
                         <span class="project__title">Smart Charging Module<small>An intelligent charging controller that optimizes battery health through adaptive current regulation.</small></span>
                         <span class="project__year">2024</span>
                     </div>
@@ -311,9 +410,9 @@
                     </div>
                 </li>
 
-                <li class="project">
+                <li class="project" id="arduino-pocket-watch">
                     <div class="project__head" role="button" tabindex="0" aria-expanded="false">
-                        <span class="project__num">05</span>
+                        <span class="project__num">06</span>
                         <span class="project__title">Arduino Pocket Watch<small>A wearable Arduino-powered pocket watch that tells time and runs mini-games.</small></span>
                         <span class="project__year">2021</span>
                     </div>
@@ -335,9 +434,9 @@
                     </div>
                 </li>
 
-                <li class="project">
+                <li class="project" id="theia">
                     <div class="project__head" role="button" tabindex="0" aria-expanded="false">
-                        <span class="project__num">06</span>
+                        <span class="project__num">07</span>
                         <span class="project__title">Theia<small>Wearable assistive tech delivering audio &amp; haptic feedback for enhanced spatial awareness.</small></span>
                         <span class="project__year">2022</span>
                     </div>
@@ -358,9 +457,9 @@
                     </div>
                 </li>
 
-                <li class="project">
+                <li class="project" id="atelier">
                     <div class="project__head" role="button" tabindex="0" aria-expanded="false">
-                        <span class="project__num">07</span>
+                        <span class="project__num">08</span>
                         <span class="project__title">Atelier / MOCO X100 Toolkit<small>A reversible redesign of my car's 13.1-inch Android head-unit interface.</small></span>
                         <span class="project__year">2026</span>
                     </div>
@@ -389,9 +488,9 @@
             </ul>
 
             <ul class="projects__list" id="more-projects">
-                <li class="project">
+                <li class="project" id="portfolio">
                     <div class="project__head" role="button" tabindex="0" aria-expanded="false">
-                        <span class="project__num">08</span>
+                        <span class="project__num">09</span>
                         <span class="project__title">Personal Portfolio Website<small>A sleek single-page site showcasing my skills, projects, and journey.</small></span>
                         <span class="project__year">2024</span>
                     </div>
@@ -412,9 +511,9 @@
                     </div>
                 </li>
 
-                <li class="project">
+                <li class="project" id="electronics">
                     <div class="project__head" role="button" tabindex="0" aria-expanded="false">
-                        <span class="project__num">09</span>
+                        <span class="project__num">10</span>
                         <span class="project__title">Electronics &amp; Hardware Projects<small>Tinkered around a lot with electronics and really enjoyed it.</small></span>
                         <span class="project__year">2020 —</span>
                     </div>
@@ -436,9 +535,9 @@
                     </div>
                 </li>
 
-                <li class="project">
+                <li class="project" id="popjoblist">
                     <div class="project__head" role="button" tabindex="0" aria-expanded="false">
-                        <span class="project__num">10</span>
+                        <span class="project__num">11</span>
                         <span class="project__title">PopJobList<small>Job scraper that aggregates jobs from Ashby &amp; Greenhouse across 1000s of companies.</small></span>
                         <span class="project__year">2024</span>
                     </div>
@@ -460,9 +559,9 @@
                     </div>
                 </li>
 
-                <li class="project">
+                <li class="project" id="typing-bot">
                     <div class="project__head" role="button" tabindex="0" aria-expanded="false">
-                        <span class="project__num">11</span>
+                        <span class="project__num">12</span>
                         <span class="project__title">Typing Bot<small>MonkeyType automation with human-like typing patterns and natural variations.</small></span>
                         <span class="project__year">2023</span>
                     </div>
@@ -484,9 +583,9 @@
                     </div>
                 </li>
 
-                <li class="project">
+                <li class="project" id="solarpunk-art-generator">
                     <div class="project__head" role="button" tabindex="0" aria-expanded="false">
-                        <span class="project__num">12</span>
+                        <span class="project__num">13</span>
                         <span class="project__title">Solarpunk Art Generator<small>AI art prompts for sustainable futuristic cityscapes blending technology with nature.</small></span>
                         <span class="project__year">2024</span>
                     </div>
@@ -509,7 +608,7 @@
                 </li>
             </ul>
 
-            <button id="view-more-btn" class="projects__more-toggle" type="button">View More Projects</button>
+            <button id="view-more-btn" aria-controls="more-projects" aria-expanded="false" class="projects__more-toggle" type="button">View More Projects</button>
         </section>
 
         <!-- Achievements -->
@@ -519,80 +618,80 @@
             <p style="max-width: 32rem; margin-bottom: 2rem; color: var(--ink-soft); font-size: 0.95rem;">Recognition and milestones from my professional journey.</p>
             <p class="section-hint">Open a category, then click an achievement to view details.</p>
 
-            <details class="achievements__group">
+            <details class="achievements__group" id="hackathons">
                 <summary>Hackathons &amp; Contests</summary>
                 <ul class="achievements__list">
-                    <li class="achievement">
+                    <li class="achievement" id="vibecon">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>Top 20: Vibecon</strong></span>
                             <span class="achievement__date">Apr 2026 · Emergent</span>
                         </div>
                         <p class="achievement__body">Placed in the top 20 out of 350+ teams, selected from 20,000+ applicants.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="e2b-docker">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>2nd Place: E2B x Docker Hackathon</strong></span>
                             <span class="achievement__date">Nov 2025 · E2B</span>
                         </div>
                         <p class="achievement__body">Built <strong>DashReports</strong>: Get Beautiful PDF reports on WhatsApp by uploading your CSV data (E2B + EXA via Docker MCP Hub). Won $3,258. <a class="link" href="https://shipyardhq.tech/projects/65552b29-c10c-4f96-9a3e-6d405371302b" target="_blank" rel="noopener">View project</a>.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="ibm-techxchange-2024">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>1st Place: IBM TechXchange Global Hackathon</strong></span>
                             <span class="achievement__date">Oct 2024 · IBM</span>
                         </div>
-                        <p class="achievement__body">Daimyo secured 1st place out of 4,200+ teams from 128 countries at IBM's TechXchange 2024 Hackathon.</p>
+                        <p class="achievement__body">Daimyo secured 1st place out of 4,200+ teams from 128 countries at IBM's TechXchange 2024 Hackathon. <a class="link" href="https://www.youtube.com/watch?v=HpLK49t8RC0" target="_blank" rel="noopener">Watch our interview with IBM Developer</a> or <a class="link" href="https://community.ibm.com/community/user/discussion/the-winner-of-the-ibm-techxchange-hackathon-isteam-diamyo" target="_blank" rel="noopener">read IBM’s announcement</a>.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="adecco">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>Top 5 Finalist: Adecco CEO For One Month India</strong></span>
                             <span class="achievement__date">May 2023 · Adecco</span>
                         </div>
                         <p class="achievement__body">Selected among the top 5 finalists out of 33,359 applicants nationwide.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="dot-slash">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>3rd Place: Dot Slash Hackathon</strong></span>
                             <span class="achievement__date">Apr 2022 · PES University</span>
                         </div>
                         <p class="achievement__body">Awarded 3rd place at PES University's Dot Slash Hackathon.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="powertofly">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>2nd Place: PowerToFly Flagship Hackathon 2022</strong></span>
                             <span class="achievement__date">Apr 2022 · PowerToFly</span>
                         </div>
                         <p class="achievement__body">Built THEIA (a wearable assistive device) and finished 2nd among global submissions.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="maker-mela">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>Top 10 Maker: Maker Mela 2022</strong></span>
                             <span class="achievement__date">Jan 2022 · Maker Mela</span>
                         </div>
                         <p class="achievement__body">Featured as one of the top 10 makers at India's largest maker fair.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="terra-nova">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>2nd Place: Terra Nova Ideathon</strong></span>
                             <span class="achievement__date">Sep 2021 · PES University</span>
                         </div>
                         <p class="achievement__body">Placed second in a space-themed ideathon at PES University.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="arduboy-contest">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>Runner-Up: DIY Arduboy Contest</strong></span>
                             <span class="achievement__date">Jul 2021 · Hackster.io</span>
                         </div>
                         <p class="achievement__body">Earned runner-up for the Arduino Pocket Watch project.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="idealoop">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>1st Place: C.O.D.S Idealoop</strong></span>
                             <span class="achievement__date">Feb 2021 · PES University</span>
                         </div>
                         <p class="achievement__body">Won with an Interplanetary Communication System concept.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="spacejam">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>2nd Place: SpaceJam Hackathon (General Track)</strong></span>
                             <span class="achievement__date">Feb 2021 · PES University</span>
@@ -602,17 +701,17 @@
                 </ul>
             </details>
 
-            <details class="achievements__group">
+            <details class="achievements__group" id="publications">
                 <summary>Publications &amp; Speaking</summary>
                 <ul class="achievements__list">
-                    <li class="achievement">
+                    <li class="achievement" id="ibm-techxchange-2025">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>Speaker: IBM TechXchange 2025</strong></span>
                             <span class="achievement__date">Feb 2025 · IBM</span>
                         </div>
                         <p class="achievement__body">Invited to talk at IBM TechXchange 2025, after winning the 2024 TechXchange hackathon.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="ieee-paper">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>IEEE Conference Paper</strong></span>
                             <span class="achievement__date">2024 · IEEE Xplore</span>
@@ -622,41 +721,41 @@
                 </ul>
             </details>
 
-            <details class="achievements__group">
+            <details class="achievements__group" id="fellowships">
                 <summary>Recognitions &amp; Fellowships</summary>
                 <ul class="achievements__list">
-                    <li class="achievement">
+                    <li class="achievement" id="forma-grant">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>Forma Residency — $10,000 Grant</strong></span>
                             <span class="achievement__date">Jul–Aug 2026 · Bristol</span>
                         </div>
                         <p class="achievement__body">Selected for Forma's 15-person in-person residency in Bristol and awarded a $10,000 grant to continue developing Babylon.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="lossfunk-residency">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>AI Resident @ Lossfunk</strong></span>
                         </div>
                         <p class="achievement__body">Selected as an AI Resident at Lossfunk.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="cold-start">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>Cold Start @ Founder's Inc.</strong></span>
                         </div>
                         <p class="achievement__body">Chosen for the inaugural Cold Start accelerator cohort to build and scale ventures with expert mentorship.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="wtfund">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>Top 7% Finalist: WTFund</strong></span>
                         </div>
                         <p class="achievement__body">Ranked in the top 7% of global applicants.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="microsoft-for-startups">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>Microsoft for Startups</strong></span>
                         </div>
                         <p class="achievement__body">Accepted into Microsoft's program supporting early-stage tech ventures.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="aws-for-startups">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>AWS for Startups</strong></span>
                         </div>
@@ -665,31 +764,31 @@
                 </ul>
             </details>
 
-            <details class="achievements__group">
+            <details class="achievements__group" id="adventures">
                 <summary>Adventures</summary>
                 <ul class="achievements__list">
-                    <li class="achievement">
+                    <li class="achievement" id="skyjump">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>SkyJump Las Vegas: World's Highest Commercial Decelerator Descent</strong></span>
                             <span class="achievement__date">2024 · Las Vegas</span>
                         </div>
                         <p class="achievement__body">Completed the world's highest commercial decelerator descent in Las Vegas.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="rupin-pass">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>Summited Rupin Pass</strong></span>
                             <span class="achievement__date">2024 · Uttarakhand, India</span>
                         </div>
                         <p class="achievement__body">Traversed and summited the 15,250 ft Rupin Pass on a high-altitude trek.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="seattle-to-san-francisco">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>1000 km Bike Ride: Seattle → San Francisco</strong></span>
                             <span class="achievement__date">2018 · USA</span>
                         </div>
                         <p class="achievement__body">Completed a 1,000 km cycling route from Seattle to San Francisco.</p>
                     </li>
-                    <li class="achievement">
+                    <li class="achievement" id="kedarkantha">
                         <div class="achievement__head">
                             <span class="achievement__title"><strong>Summited Kedarkantha</strong></span>
                             <span class="achievement__date">2016 · Indian Himalayas</span>
@@ -733,6 +832,6 @@
         <source src="audio/monochrome-dream.mp3" type="audio/mpeg">
     </audio>
 
-    <script src="script.js?v=20260828-3"></script>
+    <script src="script.js?v=20261208-3"></script>
 </body>
 </html>
